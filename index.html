@@ -2,152 +2,99 @@
 <html><head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ONE SMART LIFE</title>
-<link rel="stylesheet" href="style.css">
+<style>
+body{margin:0;font-family:Arial;background:#7b1fa2;color:#333}
+.top{padding:20px 15px 10px;text-align:center;color:white}
+.top h1{margin:0;font-size:32px}
+.top p{margin:8px 0;font-size:14px}
+.card{background:white;margin:12px;border-radius:18px;padding:18px}
+.lang{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.lang button{padding:8px 14px;border:2px solid #7b1fa2;border-radius:20px;background:white;color:#7b1fa2;font-weight:bold;cursor:pointer}
+.lang button.active{background:#7b1fa2;color:white}
+.sos{background:#e53935;color:white;padding:16px;border:none;border-radius:12px;width:100%;font-size:22px;font-weight:bold;cursor:pointer}
+.green{background:#2ecc71;color:white;padding:14px;border:none;border-radius:12px;width:100%;font-size:18px;font-weight:bold;cursor:pointer;margin-top:10px}
+.blue{background:#2196f3;color:white;padding:14px;border:none;border-radius:12px;width:100%;font-size:18px;font-weight:bold;cursor:pointer;margin-top:10px}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box}
+.purple-btn{background:#7b1fa2;color:white;padding:14px;border:none;border-radius:12px;width:100%;font-size:18px;font-weight:bold;cursor:pointer}
+.red-btn{background:#e60000;color:white;padding:14px;border:none;border-radius:12px;width:100%;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
+h2{text-align:center}
+</style>
 </head><body>
-<div class="box">
-<h2>ONE SMART LIFE</h2>
-<p>One App. Every Problem. Smarter Solutions.</p>
 
-<label>🌍 Language / Bhasha Chuno:</label>
-<select id="langSelect" onchange="setLang(this.value)" style="width:100%;padding:12px;margin:8px 0;font-size:16px">
-<option value="en">English</option>
-<option value="hi">हिन्दी - Hindi</option>
-<option value="as">অসমীয়া - Assamese</option>
-<option value="bn">বাংলা - Bengali</option>
-<option value="brx">बड़ो - Bodo</option>
-<option value="doi">डोगरी - Dogri</option>
-<option value="gu">ગુજરાતી - Gujarati</option>
-<option value="kn">ಕನ್ನಡ - Kannada</option>
-<option value="ks">کٲشُر - Kashmiri</option>
-<option value="kok">कोंकणी - Konkani</option>
-<option value="mai">मैथिली - Maithili</option>
-<option value="ml">മലയാളം - Malayalam</option>
-<option value="mni">ꯃꯅꯤꯄꯨꯔꯤ - Manipuri</option>
-<option value="mr">मराठी - Marathi</option>
-<option value="ne">नेपाली - Nepali</option>
-<option value="or">ଓଡ଼ିଆ - Odia</option>
-<option value="pa">ਪੰਜਾਬੀ - Punjabi</option>
-<option value="sa">संस्कृतम् - Sanskrit</option>
-<option value="sat">ᱥᱟᱱᱛᱟᱲᱤ - Santali</option>
-<option value="sd">سنڌي - Sindhi</option>
-<option value="ta">தமிழ் - Tamil</option>
-<option value="te">తెలుగు - Telugu</option>
-<option value="ur">اردو - Urdu</option>
-</select>
-
-<div onclick="sos()" style="background:#e60000;color:white;padding:16px;border-radius:12px;text-align:center;font-weight:bold;font-size:20px;cursor:pointer">
-<span id="sosText">🛡️ SOS - Women Safety</span><br>
-<span id="sosSub" style="font-size:12px;font-weight:normal">Tap for Emergency Help</span>
+<div class="top">
+<h1>ONE SMART LIFE</h1>
+<p>One App. Every Problem. Smarter Solutions.<br>One World. One Company. One Smarter Life.</p>
 </div>
 
-<h2 style="margin-top:20px">New World Students</h2>
-<p>Kadapa - Admission Form</p>
+<!-- LANGUAGE - YAHI WALA PURPLE STYLE -->
+<div class="card" style="text-align:center">
+<h2>🌍 Language</h2>
+<div class="lang">
+<button class="active">English</button><button>हिंदी</button><button>తెలుగు</button><button>தமிழ்</button>
+<button>ಕನ್ನಡ</button><button>मराठी</button><button>বাংলা</button><button>ગુજરાતી</button>
+<button>ਪੰਜਾਬੀ</button><button>മലയാളം</button><button>ଓଡ଼ିଆ</button><button>অসমীয়া</button>
+<button>اردو</button><button>کٲشُر</button><button>سنڌي</button><button>नेपाली</button>
+<button>कोंकणी</button><button>मणिपुरी</button><button>बोड़ो</button><button>डोगरी</button>
+<button>मैथिली</button><button>संस्कृतम्</button><button>ᱥᱟᱱᱛᱟᱲᱤ</button>
+</div>
+</div>
+
+<!-- WOMEN SAFETY - YAHI WALA -->
+<div class="card" style="text-align:center">
+<h2 style="color:#d32f2f">🚨 WOMEN'S SAFETY - MOST IMPORTANT</h2>
+<p>If One Girl Is Safe, Whole Family Is Safe</p>
+<button class="sos" onclick="alert('SOS ALERT! Location Police + Family ko bhej di gayi!')">🆘 SOS - HELP!</button>
+<p>On tap, Location will go to Police + Family</p>
+<button class="green" onclick="window.location.href='tel:112'">📞 Call Police - 112</button>
+<button class="blue" onclick="alert('Nearest Police Station: 2 KM')">📍 Nearest Police Station</button>
+</div>
+
+<!-- NEW WORLD STUDENTS - SAME PURPLE PAGE PE ADDED -->
+<div class="card">
+<h2>New World Students</h2>
+<p style="text-align:center">Kadapa - Admission Form</p>
 <input type="text" id="name" placeholder="Student ka Naam">
 <input type="text" id="phone" placeholder="Parent ka Mobile Number">
 <select id="class">
-<option value="">Class Select Karo</option>
-<option value="6">Class 6 - ₹800 / month</option>
-<option value="7">Class 7 - ₹800 / month</option>
-<option value="8">Class 8 - ₹900 / month</option>
-<option value="9">Class 9 - ₹1000 / month</option>
-<option value="10">Class 10 - ₹1200 / month</option>
+<option>Class Select Karo</option>
+<option>Class 6 - ₹800 / month</option>
+<option>Class 7 - ₹800 / month</option>
+<option>Class 8 - ₹900 / month</option>
+<option>Class 9 - ₹1000 / month</option>
+<option>Class 10 - ₹1200 / month</option>
 </select>
-<button onclick="submitForm()" id="applyBtn">Admission Ke Liye Apply Karo</button>
-<div id="result"></div><p id="count"></p>
+<button class="purple-btn" onclick="submitForm()">Admission Ke Liye Apply Karo</button>
+<p id="result"></p><p id="count"></p>
 </div>
-<script src="script.js"></script>
-<script>
-let lang='en';
-let T={
-en:{s:"🛡️ SOS - Women Safety",u:"Tap for Emergency Help",a:"SOS ALERT! Your location sent to your 3 trusted contacts. Help is coming. Stay strong."},
-hi:{s:"🛡️ SOS - Mahila Suraksha",u:"Emergency ke liye Dabao",a:"SOS ALERT! Aapki location 3 trusted contacts ko bhej di gayi. Help aa rahi hai. Himmat rakho."},
-as:{s:"🛡️ SOS - Mahila Suraksha",u:"Emergency Help r babe Dabok",a:"SOS ALERT! Aapunar location 3 trusted contacts loi pothua hol. Help ahi ase. Himmat rakhok."},
-bn:{s:"🛡️ SOS - Mohila Nirapotta",u:"Emergency Help er jonno Chapun",a:"SOS ALERT! Apnar location 3 jon trusted contact ke pathano hoyeche. Help asche. Sahos rakhun."},
-brx:{s:"🛡️ SOS - Hinkhwnajw Fwrwngthai",u:"Emergency Help ni thakay Thab",a:"SOS ALERT! Nwngni location 3 trusted contacts no horbadong. Help faigashino donga. Himmat lakhw."},
-doi:{s:"🛡️ SOS - Mahila Suraksha",u:"Emergency Help layi Dabbo",a:"SOS ALERT! Tuhadi location 3 trusted contacts nu bhej ditti gayi hai. Help aa rahi hai. Himmat rakho."},
-gu:{s:"🛡️ SOS - Mahila Suraksha",u:"Emergency Help mate Dabavo",a:"SOS ALERT! Tamari location 3 trusted contacts ne mokli didhi. Help aavi rahi chhe. Himmat rakho."},
-kn:{s:"🛡️ SOS - Mahila Surakshe",u:"Emergency Help ge Otti",a:"SOS ALERT! Nimma location 3 trusted contacts ge kalisalagide. Help baruttide. Dhairya vagiri."},
-ks:{s:"🛡️ SOS - Zanana Hifazat",u:"Emergency Help khathr Dabai",a:"SOS ALERT! Tuhund location 3 trusted contactsan henz chhukh pathraavmut. Help yivaan chhuh. Himmat thaaviv."},
-kok:{s:"🛡️ SOS - Stree Suraksha",u:"Emergency Help khatir Dabai",a:"SOS ALERT! Tumchi location 3 trusted contacts ak pathoili. Help yeta. Himmat dhor."},
-mai:{s:"🛡️ SOS - Mahila Suraksha",u:"Emergency Help lel Dabau",a:"SOS ALERT! Aahan ke location 3 trusted contacts ke bhej del gel. Help aabhi rahal achi. Himmat rakhu."},
-ml:{s:"🛡️ SOS - Sthree Suraksha",u:"Emergency Help nu Amarthuka",a:"SOS ALERT! Ningalude location 3 trusted contacts ilekku ayachu. Help varunnundu. Dhairyamayi irikku."},
-mni:{s:"🛡️ SOS - Nupi Suraksha",u:"Emergency Help gi Namdana",a:"SOS ALERT! Nahakki location 3 trusted contacts ta thabire. Help lakli. Thajaba thammo."},
-mr:{s:"🛡️ SOS - Mahila Suraksha",u:"Emergency Help sathi Daba",a:"SOS ALERT! Tumchi location 3 trusted contacts na pathavali. Help yet aahe. Himmat theva."},
-ne:{s:"🛡️ SOS - Mahila Suraksha",u:"Emergency Help ka lagi Thichnuhos",a:"SOS ALERT! Tapainko location 3 trusted contacts lai pathaiyo. Help aaundai cha. Himmat rakhnuhos."},
-or:{s:"🛡️ SOS - Mahila Suraksha",u:"Emergency Help pain Dabantu",a:"SOS ALERT! Apananka location 3 trusted contacts ku patha gala. Help asuchi. Sahas rakhantu."},
-pa:{s:"🛡️ SOS - Mahila Suraksha",u:"Emergency Help layi Dabao",a:"SOS ALERT! Tuhadi location 3 trusted contacts nu bhej ditti gayi. Help aa rahi hai. Himmat rakho."},
-sa:{s:"🛡️ SOS - Mahila Suraksha",u:"Emergency Sahayyartham Pidaya",a:"SOS ALERT! Bhavatyah sthanam 3 vishvasapatreshu preshitam. Sahayyam agachchhati. Dhairyam dharaya."},
-sat:{s:"🛡️ SOS - Kuri Suraksha",u:"Emergency Help lagit Tepe",a:"SOS ALERT! Amah thain 3 trusted contacts then kol akana. Help hijuk kana. Himmat dohoye."},
-sd:{s:"🛡️ SOS - Aurat Hifazat",u:"Emergency Help laye Dabayo",a:"SOS ALERT! Tawhanji location 3 trusted contacts khe mokli wai. Help achi rahi aahe. Himmat rakho."},
-ta:{s:"🛡️ SOS - Pengal Padukappu",u:"Emergency Help ku Azhuthavum",a:"SOS ALERT! Ungal location 3 trusted contacts ku anuppapattulladhu. Help varugiradhu. Dhairiyamaga irungal."},
-te:{s:"🛡️ SOS - Mahila Bhadrata",u:"Emergency Help kosam Nokkandi",a:"SOS ALERT! Mee location mee 3 trusted contacts ki pampabadindi. Help vastondi. Dhairyam ga undandi."},
-ur:{s:"🛡️ SOS - Khawateen Hifazat",u:"Emergency Help ke liye Dabain",a:"SOS ALERT! Aapki location 3 trusted contacts ko bhej di gayi hai. Help aa rahi hai. Himmat rakhen."}
-};
-function setLang(l){lang=l;document.getElementById('sosText').innerText=T[l].s;document.getElementById('sosSub').innerText=T[l].u;}
-function sos(){alert(T[lang].a);}
-</script>
-<!-- BLOOD DONATION SECTION -->
-<div class="box" style="background:#ffe6e6; padding:20px; border-radius:15px; margin-top:20px;">
-<h2>🩸🚑 44. Blood Donation & Ambulance</h2>
-<p>Jaan Bachana Sabse Pehle!</p>
 
+<!-- BLOOD + AMBULANCE - SAME STYLE -->
+<div class="card" style="background:#ffe6e6">
+<h2>🩸 Blood Donation & Ambulance</h2>
+<p style="text-align:center">Jaan Bachana Sabse Pehle!</p>
 <h3>🚑 Emergency Ambulance</h3>
-<button onclick="alert('Ambulance Book Ho Gayi!')" style="background:red; color:white; padding:12px; border:none; border-radius:10px; width:100%; margin:5px 0;">🚑 BOOK AMBULANCE NOW</button>
-<button onclick="alert('108 ko Call lag rahi hai...')" style="background:#ff3333; color:white; padding:12px; border:none; border-radius:10px; width:100%;">📞 CALL 108</button>
-
+<button class="red-btn" onclick="alert('Ambulance Book Ho Gayi!')">🚑 BOOK AMBULANCE NOW</button>
+<button class="red-btn" style="background:#ff3333" onclick="window.location.href='tel:108'">📞 CALL 108</button>
 <h3>🩸 Blood Chahiye?</h3>
-<select id="blood" style="width:100%; padding:10px; margin:5px 0;">
-<option>O+ Positive</option>
-<option>O- Negative</option>
-<option>A+ Positive</option>
-<option>B+ Positive</option>
-<option>AB+ Positive</option>
-</select>
-<input type="text" id="city" placeholder="Apna City likho - Hyderabad" style="width:100%; padding:10px; margin:5px 0;">
-<button onclick="findDonor()" style="background:green; color:white; padding:12px; border:none; border-radius:10px; width:100%;">🔍 DONOR DHOONDO</button>
-<p id="result"></p>
-
+<select id="blood"><option>O+ Positive</option><option>O- Negative</option><option>A+ Positive</option><option>B+ Positive</option><option>AB+ Positive</option></select>
+<input type="text" id="city" placeholder="City - Hyderabad">
+<button class="red-btn" onclick="findDonor()">🔍 DONOR DHOONDO</button>
+<p id="result1"></p>
 <h3>❤️ Blood Dena Hai?</h3>
-<button onclick="alert('Thank You! Donor List me Add ho gaye!')" style="background:#e60000; color:white; padding:12px; border:none; border-radius:10px; width:100%;">❤️ REGISTER AS DONOR</button>
+<button class="red-btn" onclick="alert('Thank You! Donor List me Add ho gaye!')">❤️ REGISTER AS DONOR</button>
 </div>
 
-<script>
-function findDonor(){
-let b=document.getElementById('blood').value;
-let c=document.getElementById('city').value;
-document.getElementById('result').innerHTML="✅ "+b+" Blood ke 3 Donor "+c+" me mil gaye!";
-}
-</script>
-<!-- EMERGENCY SECTION -->
-<div style="background:#ffcccc; padding:20px; border-radius:15px; margin-top:20px;">
+<!-- EMERGENCY - SAME STYLE -->
+<div class="card" style="background:#ffcccc">
 <h2>🚨 EMERGENCY - Heart Attack / Accident</h2>
-<p><b>Jaan Bachana Hai To Turant Action Lo!</b></p>
-
-<button onclick="alert('Ambulance Book Ho Gayi! 10 Min me pahuchegi!')" style="background:red; color:white; padding:15px; border:none; border-radius:10px; width:100%; font-size:18px; font-weight:bold;">🚑 BOOK AMBULANCE NOW</button><br><br>
-
-<button onclick="window.location.href='tel:108'" style="background:#cc0000; color:white; padding:15px; border:none; border-radius:10px; width:50%;">📞 CALL 108</button>
-<button onclick="window.location.href='tel:112'" style="background:black; color:white; padding:15px; border:none; border-radius:10px; width:48%;">📞 CALL 112</button>
-
+<p style="text-align:center"><b>Jaan Bachana Hai To Turant Action Lo!</b></p>
+<button class="red-btn" style="font-size:18px" onclick="alert('Ambulance Book Ho Gayi! 10 Min me pahuchegi!')">🚑 BOOK AMBULANCE NOW</button><br><br>
+<button class="red-btn" style="width:48%;display:inline-block" onclick="window.location.href='tel:108'">📞 CALL 108</button>
+<button class="red-btn" style="width:48%;display:inline-block;background:black" onclick="window.location.href='tel:112'">📞 CALL 112</button>
 <h3>❤️ Heart Attack Ke Lakshan?</h3>
 <p>✅ Seene me tez dard<br>✅ Left haath me dard<br>✅ Saans lene me takleef<br>✅ Pasina + Chakkar</p>
-
 <h3>🩺 Turant Kya Karein?</h3>
 <p>1. Patient ko bithao, letne mat do<br>2. Tight kapde dheele karo<br>3. Aspirin hai to 1 goli do<br>4. Ambulance aane tak CPR ke liye ready raho</p>
-
-<button onclick="alert('CPR Steps: 1. Seene ke beech me dono haath rakho 2. Tez-tez 100 baar dabao 3. Rukna mat jab tak Ambulance na aaye!')" style="background:orange; color:white; padding:12px; border:none; border-radius:10px; width:100%;">❤️ CPR KAISE KAREIN? - Yaha Dabao</button><br><br>
-
-<h3>🏥 Nearest Hospital</h3>
-<button onclick="alert('Hyderabad me Nearest Hospital dhoondh rahe hai...')" style="background:green; color:white; padding:12px; border:none; border-radius:10px; width:100%;">🏥 NEAREST HOSPITAL DHOONDO</button>
-
+<button class="red-btn" style="background:orange" onclick="alert('CPR Steps: 1. Seene ke beech me dono haath rakho 2. Tez-tez 100 baar dabao 3. Rukna mat jab tak Ambulance na aaye!')">❤️ CPR KAISE KAREIN? - Yaha Dabao</button>
 <h3>🩸 Blood Donation</h3>
-<select id="blood2" style="width:100%; padding:10px;"><option>O+ Positive</option><option>O- Negative</option><option>A+ Positive</option><option>B+ Positive</option><option>AB+ Positive</option></select><br><br>
-<input type="text" id="city2" placeholder="City - Hyderabad" style="width:100%; padding:10px;"><br><br>
-<button onclick="findDonor2()" style="background:#e60000; color:white; padding:12px; border:none; border-radius:10px; width:100%;">🔍 DONOR DHOONDO</button>
-<p id="result2"></p>
-<button onclick="alert('Thank You! Donor List me Add ho gaye!')" style="background:#990000; color:white; padding:12px; border:none; border-radius:10px; width:100%;">❤️ REGISTER AS DONOR</button>
-</div>
-
-<script>
-function findDonor2(){let b=document.getElementById('blood2').value;let c=document.getElementById('city2').value;document.getElementById('result2').innerHTML="✅ "+b+" Blood ke 3 Donor "+c+" me mil gaye! Ambulance bhi ready hai!";}
-</script>
-</body></html>
+<select id="blood2"><option>O+ Positive</option><option>O- Negative</option><option>A+ Positive</option><option>B+ Positive</option><option>AB+ Positive</option></select>
+<input type="text" id="city2" placeholder="City - Hyderabad
