@@ -23,139 +23,73 @@ h2{text-align:center}
 
 <div class="top">
 <h1>ONE SMART LIFE</h1>
-<p>One App. Every Problem. Smarter Solutions.</p>
+<p id="topSub">One App. Every Problem. Smarter Solutions.</p>
 </div>
 
 <!-- 1. SEARCH -->
 <div class="card" style="text-align:center">
-<h2 style="margin:0">🔍 SEARCH KARO</h2>
-<p>Kya chahiye? Likho - Ambulance, Blood, Women</p>
+<h2 style="margin:0" id="searchTitle">🔍 SEARCH KARO</h2>
+<p id="searchSub">Kya chahiye? Likho - Ambulance, Blood, Women</p>
 <input type="text" id="searchInput" placeholder="🔍 Search - Ambulance, Blood, Women Safety..." oninput="searchApp()" style="border:2px solid #7b1fa2;font-size:18px;">
 <div id="searchResults" style="text-align:left;margin-top:10px"></div>
-<button onclick="searchApp()" class="purple-btn">🔍 SEARCH</button>
-<p style="font-size:13px;color:#888">Try: ambulance | blood | women | doctor | police</p>
+<button onclick="searchApp()" class="purple-btn" id="searchBtn">🔍 SEARCH</button>
 </div>
 
 <!-- 2. 24 LANGUAGES -->
 <div class="card" style="text-align:center">
-<h2>🌍 Language - 24 Languages</h2>
-<p>Apni Bhasha Chuno / Choose Your Language</p>
+<h2 id="langTitle">🌍 Language - 24 Languages</h2>
+<p id="langSub">Apni Bhasha Chuno / Choose Your Language</p>
 <div class="lang" id="langBtns"></div>
 <p id="selectedLang" style="font-weight:bold;color:#7b1fa2">Selected: English</p>
 </div>
 
 <!-- 3. WOMEN SAFETY -->
-<div class="card" style="text-align:center" id="womenCard">
+<div class="card" style="text-align:center">
 <h2 style="color:#d32f2f" id="womenTitle">🚨 WOMEN'S SAFETY - MOST IMPORTANT</h2>
 <p id="womenSub">If One Girl Is Safe, Whole Family Is Safe</p>
 <button class="sos" id="sosBtn" onclick="doSOS()">🆘 SOS - HELP!</button>
 <p id="sosNote">On tap, Location will go to Police + Family</p>
 <button class="green" id="call112" onclick="window.location.href='tel:112'">📞 Call Police - 112</button>
 <button class="blue" id="policeBtn" onclick="alert('Nearest Police Station: 2 KM')">📍 Nearest Police Station</button>
-<button class="blue" style="background:#ff9800" onclick="alert('Fake Call aa rahi hai... 30 sec me call ayega')">📞 Fake Call - Bachne Ke Liye</button>
+<button class="blue" id="fakeBtn" style="background:#ff9800" onclick="alert('Fake Call aa rahi hai...')">📞 Fake Call - Bachne Ke Liye</button>
 </div>
 
 <!-- 4. BLOOD -->
-<div class="card" style="background:#ffe6e6" id="bloodCard">
+<div class="card" style="background:#ffe6e6">
 <h2 id="bloodTitle">🩸 Blood Donation & Ambulance</h2>
 <p style="text-align:center" id="bloodSub">Jaan Bachana Sabse Pehle!</p>
-<button class="red-btn" onclick="alert('Ambulance Book Ho Gayi! 10 min me aa jayegi')">🚑 BOOK AMBULANCE NOW</button>
-<button class="red-btn" style="background:#ff3333" onclick="window.location.href='tel:108'">📞 CALL 108</button>
-<h3>🩸 Blood Chahiye?</h3>
+<button class="red-btn" id="bookAmb1" onclick="alert('Ambulance Book Ho Gayi!')">🚑 BOOK AMBULANCE NOW</button>
+<button class="red-btn" id="call108_1" style="background:#ff3333" onclick="window.location.href='tel:108'">📞 CALL 108</button>
+<h3 id="bloodNeed">🩸 Blood Chahiye?</h3>
 <select id="blood"><option>O+ Positive</option><option>O- Negative</option><option>A+ Positive</option><option>A- Negative</option><option>B+ Positive</option><option>B- Negative</option><option>AB+ Positive</option><option>AB- Negative</option></select>
 <input type="text" id="city" placeholder="City - Hyderabad">
-<button class="red-btn" onclick="findDonor()">🔍 DONOR DHOONDO</button>
+<button class="red-btn" id="findDonorBtn" onclick="findDonor()">🔍 DONOR DHOONDO</button>
 <p id="result1"></p>
-<button class="red-btn" style="background:#2ecc71" onclick="alert('Thank You! Aap Donor ban gaye!')">❤️ MAIN DONOR BANNA CHAHTA HU</button>
+<button class="red-btn" id="becomeDonorBtn" style="background:#2ecc71" onclick="alert('Thank You! Aap Donor ban gaye!')">❤️ MAIN DONOR BANNA CHAHTA HU</button>
 </div>
 
 <!-- 5. EMERGENCY -->
 <div class="card" style="background:#ffcccc">
-<h2>🚨 EMERGENCY - Heart Attack / Accident</h2>
-<p style="text-align:center"><b>Jaan Bachana Hai To Turant Action Lo!</b></p>
-<button class="red-btn" onclick="alert('Ambulance Book Ho Gayi!')">🚑 BOOK AMBULANCE NOW</button><br><br>
-<button class="red-btn" style="width:48%;display:inline-block" onclick="window.location.href='tel:108'">📞 CALL 108</button>
-<button class="red-btn" style="width:48%;display:inline-block;background:black" onclick="window.location.href='tel:112'">📞 CALL 112</button>
-<h3>❤️ Heart Attack Ke Lakshan?</h3>
-<p>✅ Seene me tez dard<br>✅ Left haath me dard<br>✅ Saans lene me takleef<br>✅ Pasina + Chakkar</p>
-<button class="red-btn" style="background:orange" onclick="alert('CPR: Seene ke beech me 100 baar dabao, 1 min tak!')">❤️ CPR KAISE KAREIN?</button>
-<button class="red-btn" style="background:#7b1fa2" onclick="alert('Nearest Hospital: 1.5 KM - Hyderabad Govt Hospital')">🏥 NEAREST HOSPITAL</button>
+<h2 id="emTitle">🚨 EMERGENCY - Heart Attack / Accident</h2>
+<p style="text-align:center" id="emSub"><b>Jaan Bachana Hai To Turant Action Lo!</b></p>
+<button class="red-btn" id="bookAmb2" onclick="alert('Ambulance Book Ho Gayi!')">🚑 BOOK AMBULANCE NOW</button><br><br>
+<button class="red-btn" id="call108_2" style="width:48%;display:inline-block" onclick="window.location.href='tel:108'">📞 CALL 108</button>
+<button class="red-btn" id="call112_2" style="width:48%;display:inline-block;background:black" onclick="window.location.href='tel:112'">📞 CALL 112</button>
+<h3 id="heartTitle">❤️ Heart Attack Ke Lakshan?</h3>
+<p id="heartList">✅ Seene me tez dard<br>✅ Left haath me dard<br>✅ Saans lene me takleef<br>✅ Pasina + Chakkar</p>
+<button class="red-btn" id="cprBtn" style="background:orange" onclick="alert('CPR: Seene ke beech me 100 baar dabao!')">❤️ CPR KAISE KAREIN?</button>
+<button class="red-btn" id="hospBtn" style="background:#7b1fa2" onclick="alert('Nearest Hospital: 1.5 KM')">🏥 NEAREST HOSPITAL</button>
 </div>
 
 <div style="text-align:center;color:white;padding:20px">Made with ❤️ for India - ONE SMART LIFE</div>
 
 <script>
-let LANGS = {
-en:{name:"English",sos:"🆘 SOS - HELP!",women:"🚨 WOMEN'S SAFETY - MOST IMPORTANT",womenSub:"If One Girl Is Safe, Whole Family Is Safe",note:"On tap, Location will go to Police + Family",call:"📞 Call Police - 112",police:"📍 Nearest Police Station",blood:"🩸 Blood Donation & Ambulance",alert:"SOS ALERT! Location sent to Police + Family. Help is coming!"},
-hi:{name:"हिंदी",sos:"🆘 SOS - मदद!",women:"🚨 महिला सुरक्षा - सबसे ज़रूरी",womenSub:"अगर एक लड़की सुरक्षित है, तो पूरा परिवार सुरक्षित है",note:"दबाते ही लोकेशन पुलिस + परिवार को जाएगी",call:"📞 पुलिस को कॉल - 112",police:"📍 नज़दीकी पुलिस स्टेशन",blood:"🩸 रक्तदान और एम्बुलेंस",alert:"SOS अलर्ट! लोकेशन पुलिस + परिवार को भेज दी गई!"},
-te:{name:"తెలుగు",sos:"🆘 SOS - సహాయం!",women:"🚨 మహిళా భద్రత - చాలా ముఖ్యం",womenSub:"ఒక అమ్మాయి సురక్షితంగా ఉంటే, కుటుంబం మొత్తం సురక్షితం",note:"నొక్కగానే లొకేషన్ పోలీస్ + కుటుంబానికి వెళ్తుంది",call:"📞 పోలీస్ కి కాల్ - 112",police:"📍 దగ్గరి పోలీస్ స్టేషన్",blood:"🩸 రక్తదానం & అంబులెన్స్",alert:"SOS అలర్ట్! లొకేషన్ పోలీస్ + కుటుంబానికి పంపబడింది!"},
-ta:{name:"தமிழ்",sos:"🆘 SOS - உதவி!",women:"🚨 பெண்கள் பாதுகாப்பு - மிக முக்கியம்",womenSub:"ஒரு பெண் பாதுகாப்பாக இருந்தால், குடும்பம் முழுவதும் பாதுகாப்பு",note:"அழுத்தியதும் இடம் போலீஸ் + குடும்பத்திற்கு செல்லும்",call:"📞 போலீஸ் அழைப்பு - 112",police:"📍 அருகிலுள்ள காவல் நிலையம்",blood:"🩸 இரத்த தானம் & ஆம்புலன்ஸ்",alert:"SOS எச்சரிக்கை! இடம் போலீஸ் + குடும்பத்திற்கு அனுப்பப்பட்டது!"},
-kn:{name:"ಕನ್ನಡ",sos:"🆘 SOS - ಸಹಾಯ!",women:"🚨 ಮಹಿಳಾ ಸುರಕ್ಷತೆ - ಅತ್ಯಂತ ಮುಖ್ಯ",womenSub:"ಒಬ್ಬ ಹುಡುಗಿ ಸುರಕ್ಷಿತವಾಗಿದ್ದರೆ, ಇಡೀ ಕುಟುಂಬ ಸುರಕ್ಷಿತ",note:"ಒತ್ತಿದ ಕೂಡಲೇ ಸ್ಥಳ ಪೊಲೀಸ್ + ಕುಟುಂಬಕ್ಕೆ ಹೋಗುತ್ತದೆ",call:"📞 ಪೊಲೀಸ್ ಕರೆ - 112",police:"📍 ಹತ್ತಿರದ ಪೊಲೀಸ್ ಠಾಣೆ",blood:"🩸 ರಕ್ತದಾನ & ಆಂಬ್ಯುಲೆನ್ಸ್",alert:"SOS ಎಚ್ಚರಿಕೆ! ಸ್ಥಳ ಪೊಲೀಸ್ + ಕುಟುಂಬಕ್ಕೆ ಕಳುಹಿಸಲಾಗಿದೆ!"},
-mr:{name:"मराठी",sos:"🆘 SOS - मदत!",women:"🚨 महिला सुरक्षा - सर्वात महत्त्वाची",womenSub:"एक मुलगी सुरक्षित असेल तर संपूर्ण कुटुंब सुरक्षित",note:"दाबताच लोकेशन पोलीस + कुटुंबाकडे जाईल",call:"📞 पोलिसांना कॉल - 112",police:"📍 जवळचे पोलीस स्टेशन",blood:"🩸 रक्तदान & रुग्णवाहिका",alert:"SOS अलर्ट! लोकेशन पोलीस + कुटुंबाला पाठवले!"},
-bn:{name:"বাংলা",sos:"🆘 SOS - সাহায্য!",women:"🚨 নারী সুরক্ষা - সবচেয়ে গুরুত্বপূর্ণ",womenSub:"একটি মেয়ে নিরাপদ থাকলে, পুরো পরিবার নিরাপদ",note:"চাপ দিলেই লোকেশন পুলিশ + পরিবারের কাছে যাবে",call:"📞 পুলিশকে কল - 112",police:"📍 নিকটতম থানা",blood:"🩸 রক্তদান & অ্যাম্বুলেন্স",alert:"SOS সতর্কতা! লোকেশন পুলিশ + পরিবারকে পাঠানো হয়েছে!"},
-gu:{name:"ગુજરાતી",sos:"🆘 SOS - મદદ!",women:"🚨 મહિલા સુરક્ષા - સૌથી મહત્વપૂર્ણ",womenSub:"એક છોકરી સુરક્ષિત હોય તો આખો પરિવાર સુરક્ષિત",note:"દબાવતા જ લોકેશન પોલીસ + પરિવારને જશે",call:"📞 પોલીસને કૉલ - 112",police:"📍 નજીકનું પોલીસ સ્ટેશન",blood:"🩸 રક્તદાન & એમ્બ્યુલન્સ",alert:"SOS એલર્ટ! લોકેશન પોલીસ + પરિવારને મોકલ્યું!"},
-pa:{name:"ਪੰਜਾਬੀ",sos:"🆘 SOS - ਮਦਦ!",women:"🚨 ਔਰਤਾਂ ਦੀ ਸੁਰੱਖਿਆ - ਸਭ ਤੋਂ ਜ਼ਰੂਰੀ",womenSub:"ਜੇ ਇੱਕ ਕੁੜੀ ਸੁਰੱਖਿਅਤ ਹੈ, ਤਾਂ ਪੂਰਾ ਪਰਿਵਾਰ ਸੁਰੱਖਿਅਤ",note:"ਦਬਾਉਂਦਿਆਂ ਹੀ ਲੋਕੇਸ਼ਨ ਪੁਲਿਸ + ਪਰਿਵਾਰ ਕੋਲ ਜਾਵੇਗਾ",call:"📞 ਪੁਲਿਸ ਨੂੰ ਕਾਲ - 112",police:"📍 ਨੇੜਲਾ ਪੁਲਿਸ ਸਟੇਸ਼ਨ",blood:"🩸 ਖੂਨਦਾਨ & ਐਂਬੂਲੈਂਸ",alert:"SOS ਅਲਰਟ! ਲੋਕੇਸ਼ਨ ਪੁਲਿਸ + ਪਰਿਵਾਰ ਨੂੰ ਭੇਜ ਦਿੱਤੀ!"},
-ml:{name:"മലയാളം",sos:"🆘 SOS - സഹായം!",women:"🚨 സ്ത്രീ സുരക്ഷ - ഏറ്റവും പ്രധാനം",womenSub:"ഒരു പെൺകുട്ടി സുരക്ഷിതയാണെങ്കിൽ, കുടുംബം മുഴുവൻ സുരക്ഷിതം",note:"അമർത്തിയാൽ ലൊക്കേഷൻ പോലീസ് + കുടുംബത്തിലേക്ക് പോകും",call:"📞 പോലീസ് വിളി - 112",police:"📍 അടുത്തുള്ള പോലീസ് സ്റ്റേഷൻ",blood:"🩸 രക്തദാനം & ആംബുലൻസ്",alert:"SOS അലർട്ട്! ലൊക്കേഷൻ പോലീസ് + കുടുംബത്തിന് അയച്ചു!"},
-or:{name:"ଓଡ଼ିଆ",sos:"🆘 SOS - ସାହାଯ୍ୟ!",women:"🚨 ମହିଳା ସୁରକ୍ଷା - ସବୁଠାରୁ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ",womenSub:"ଜଣେ ଝିଅ ସୁରକ୍ଷିତ ଥିଲେ, ପୁରା ପରିବାର ସୁରକ୍ଷିତ",note:"ଦବାଇବା ମାତ୍ରେ ଲୋକେସନ୍ ପୋଲିସ୍ + ପରିବାର ପାଖକୁ ଯିବ",call:"📞 ପୋଲିସ୍ କୁ କଲ୍ - 112",police:"📍 ନିକଟତମ ଥାନା",blood:"🩸 ରକ୍ତଦାନ & ଆମ୍ବୁଲାନ୍ସ",alert:"SOS ଆଲର୍ଟ! ଲୋକେସନ୍ ପୋଲିସ୍ + ପରିବାରକୁ ପଠାଗଲା!"},
-as:{name:"অসমীয়া",sos:"🆘 SOS - সহায়!",women:"🚨 মহিলা সুৰক্ষা - আটাইতকৈ গুৰুত্বপূৰ্ণ",womenSub:"এজনী ছোৱালী সুৰক্ষিত থাকিলে, গোটেই পৰিয়াল সুৰক্ষিত",note:"টিপিলেই লোকেচন পুলিচ + পৰিয়াললৈ যাব",call:"📞 আৰক্ষীলৈ কল - 112",police:"📍 ওচৰৰ থানা",blood:"🩸 তেজদান & এম্বুলেন্স",alert:"SOS সতৰ্কবাণী! লোকেচন পুলিচ + পৰিয়াললৈ পঠোৱা হ'ল!"},
-ur:{name:"اردو",sos:"🆘 SOS - مدد!",women:"🚨 خواتین کی حفاظت - سب سے اہم",womenSub:"اگر ایک لڑکی محفوظ ہے تو پورا خاندان محفوظ ہے",note:"دباتے ہی لوکیشن پولیس + خاندان کو جائے گی",call:"📞 پولیس کو کال - 112",police:"📍 قریبی پولیس اسٹیشن",blood:"🩸 خون کا عطیہ & ایمبولینس",alert:"SOS الرٹ! لوکیشن پولیس + خاندان کو بھیج دی گئی!"},
-ks:{name:"کٲشُر",sos:"🆘 SOS - مدد!",women:"🚨 زنانہ حِفاظت - ساری کھۄتہٕ اہم",womenSub:"اگر اکھ کوٗر محفوظ چھےٚ توٚ پوٗرٕ خاندان محفوظ",note:"دباونہٕ سٟتھۍ لوکیشن پولیس + خاندانس کُن گژھی",call:"📞 پولیسَس کال - 112",police:"📍 نزدیکی پولیس سٹیشن",blood:"🩸 خوٗن دِنہٕ & ایمبولینس",alert:"SOS الرٹ! لوکیشن پولیس + خاندانس کُن ترٛاوُنہٕ آو!"},
-sd:{name:"سنڌي",sos:"🆘 SOS - مدد!",women:"🚨 عورتن جي حفاظت - سڀ کان اهم",womenSub:"جيڪڏهن هڪ ڇوڪري محفوظ آهي ته پورو خاندان محفوظ",note:"دٻائڻ سان لوڪيشن پوليس + خاندان ڏانهن ويندي",call:"📞 پوليس کي ڪال - 112",police:"📍 ويجھو پوليس اسٽيشن",blood:"🩸 رت جو عطيو & ايمبولينس",alert:"SOS الرٽ! لوڪيشن پوليس + خاندان کي موڪلي وئي!"},
-ne:{name:"नेपाली",sos:"🆘 SOS - मद्दत!",women:"🚨 महिला सुरक्षा - सबैभन्दा महत्त्वपूर्ण",womenSub:"एउटी केटी सुरक्षित भए, पूरै परिवार सुरक्षित",note:"थिच्ने बित्तिकै लोकेशन प्रहरी + परिवारमा जान्छ",call:"📞 प्रहरीलाई कल - 112",police:"📍 नजिकको प्रहरी चौकी",blood:"🩸 रक्तदान & एम्बुलेन्स",alert:"SOS अलर्ट! लोकेशन प्रहरी + परिवारलाई पठाइयो!"},
-kok:{name:"कोंकणी",sos:"🆘 SOS - मदत!",women:"🚨 बायलो सुरक्षा - सगळ्यांत म्हत्वाची",womenSub:"एक चली सुरक्षित आसल्यार, आख्खें कुटुंब सुरक्षित",note:"दाबतकच लोकेशन पोलीस + कुटुंबाक वतलें",call:"📞 पोलीसाक कॉल - 112",police:"📍 लागींचें पोलीस स्टेशन",blood:"🩸 रक्तदान & रुग्णवाहिका",alert:"SOS अलर्ट! लोकेशन पोलीस + कुटुंबाक धाडलें!"},
-mni:{name:"ꯃꯅꯤꯄꯨꯔꯤ",sos:"🆘 SOS - ꯃꯇꯦꯡ!",women:"🚨 ꯅꯨꯄꯤ ꯁꯦꯐꯇꯤ - ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯃꯔꯨꯑꯣꯏꯕ",womenSub:"ꯅꯨꯄꯤ ꯑꯃꯥ ꯁꯦꯐ ꯑꯣꯏꯔꯕꯗꯤ, ꯏꯃꯨꯡ ꯄꯨꯝꯅꯃꯛ ꯁꯦꯐ",note:"ꯅꯝꯕꯗꯥ ꯂꯣꯀꯦꯁꯟ ꯄꯨꯂꯤꯁ + ꯏꯃꯨꯡꯗꯥ ꯆꯠꯀꯅꯤ",call:"📞 ꯄꯨꯂꯤꯁꯇꯥ ꯀꯣꯜ - 112",police:"📍 ꯈ꯭ꯋꯥꯏꯗꯒꯤ ꯅꯛꯄꯥ ꯄꯨꯂꯤꯁ ꯁ꯭ꯇꯦꯁꯟ",blood:"🩸 ꯏ ꯀꯠꯄꯥ & ꯑꯦꯝꯕꯨꯂꯦꯟꯁ",alert:"SOS ꯑꯦꯂꯔꯠ! ꯂꯣꯀꯦꯁꯟ ꯄꯨꯂꯤꯁ + ꯏꯃꯨꯡꯗꯥ ꯊꯥꯔꯦ!"},
-brx:{name:"बड़ो",sos:"🆘 SOS - मदद!",women:"🚨 आइजो सुरक्षा - गेदेर गोनांथाव",womenSub:"सासे आइजो रैखा जाब्ला, गासै नख'र रैखा",note:"नांनायावनो लोकेशन पुलिस + नख'राव सिम थांबायगोन",call:"📞 पुलिसनो कॉल - 112",police:"📍 गोरा पुलिस स्टेशन",blood:"🩸 थै दान & एम्बुलेंस",alert:"SOS अलर्ट! लोकेशन पुलिस + नख'राव सिम हरदों!"},
-doi:{name:"डोगरी",sos:"🆘 SOS - मदद!",women:"🚨 जनानी सुरक्षा - सबतों जरूरी",womenSub:"इक कुड़ी सुरक्षित होवे तां पूरा परिवार सुरक्षित",note:"दबांदे गै लोकेशन पुलिस + परिवार कोल जाग",call:"📞 पुलिस गी कॉल - 112",police:"📍 नेड़े दा पुलिस स्टेशन",blood:"🩸 खून दान & एम्बुलेंस",alert:"SOS अलर्ट! लोकेशन पुलिस + परिवार गी भेजी दित्ती!"},
-mai:{name:"मैथिली",sos:"🆘 SOS - मदद!",women:"🚨 महिला सुरक्षा - सबसँ जरूरी",womenSub:"एक बेटी सुरक्षित रहत तँ पूरा परिवार सुरक्षित",note:"दबैतहि लोकेशन पुलिस + परिवार लग जाएत",call:"📞 पुलिस के कॉल - 112",police:"📍 नजदीकी थाना",blood:"🩸 रक्तदान & एम्बुलेंस",alert:"SOS अलर्ट! लोकेशन पुलिस + परिवार केँ पठा देल गेल!"},
-sa:{name:"संस्कृतम्",sos:"🆘 SOS - साहाय्यम्!",women:"🚨 स्त्रीसुरक्षा - सर्वाधिकं महत्त्वपूर्णम्",womenSub:"एका कन्या सुरक्षित चेत्, सर्वं कुटुम्बं सुरक्षितम्",note:"स्पर्शमात्रेण स्थानं आरक्षक + कुटुम्बं गमिष्यति",call:"📞 आरक्षकाय आह्वानम् - 112",police:"📍 समीपस्थं आरक्षककेन्द्रम्",blood:"🩸 रक्तदानम् & रुग्णवाहिका",alert:"SOS सूचना! स्थानं आरक्षक + कुटुम्बं प्रेषितम्!"},
-sat:{name:"ᱥᱟᱱᱛᱟᱲᱤ",sos:"🆘 SOS - ᱜᱚᱲᱚ!",women:"🚨 ᱠᱩᱲᱤ ᱥᱩᱨᱚᱠᱷᱭᱟ - ᱡᱷᱚᱛᱚ ᱠᱷᱚᱱ ᱞᱟᱹᱠᱛᱤᱭᱟᱱ",womenSub:"ᱢᱤᱫ ᱠᱩᱲᱤ ᱥᱩᱨᱚᱠᱷᱤᱛ ᱞᱮᱠᱷᱟᱱ, ᱯᱩᱨᱟᱹ ᱜᱷᱟᱨᱚᱸᱡᱽ ᱥᱩᱨᱚᱠᱷᱤᱛ",note:"ᱫᱟᱵᱟᱣ ᱞᱮᱠᱷᱟᱱ ᱴᱷᱟᱶ ᱯᱩᱞᱤᱥ + ᱜᱷᱟᱨᱚᱸᱡᱽ ᱴᱷᱮᱱ ᱪᱟᱞᱟᱜᱼᱟ",call:"📞 ᱯᱩᱞᱤᱥ ᱠᱚ ᱠᱚᱞ - 112",police:"📍 ᱥᱩᱨ ᱨᱮᱱᱟᱜ ᱯᱩᱞᱤᱥ ᱥᱴᱮᱥᱚᱱ",blood:"🩸 ᱢᱟᱭᱟᱢ ᱮᱢ & ᱮᱢᱵᱩᱞᱮᱱᱥ",alert:"SOS ᱟᱞᱟᱨᱴ! ᱴᱷᱟᱶ ᱯᱩᱞᱤᱥ + ᱜᱷᱟᱨᱚᱸᱡᱽ ᱴᱷᱮᱱ ᱵᱷᱮᱡᱟ ᱮᱱᱟ!"},
-cg:{name:"छत्तीसगढ़ी",sos:"🆘 SOS - मदद!",women:"🚨 महिला सुरक्षा - सबले जरूरी",womenSub:"एक लइका सुरक्षित राहि त पूरा परिवार सुरक्षित",note:"दबातेच लोकेशन पुलिस + परिवार ला जाही",call:"📞 पुलिस ला कॉल - 112",police:"📍 नजदीक के पुलिस स्टेशन",blood:"🩸 रक्तदान & एम्बुलेंस",alert:"SOS अलर्ट! लोकेशन पुलिस + परिवार ला भेज देहे!"}
-};
-let cur='en';
-let box=document.getElementById('langBtns');
-Object.keys(LANGS).forEach(k=>{
-  let b=document.createElement('button');
-  b.innerText=LANGS[k].name;
-  b.onclick=()=>setLang(k,b);
-  if(k=='en') b.className='active';
-  box.appendChild(b);
-});
-function setLang(k,btn){
-  cur=k; let d=LANGS[k];
-  document.querySelectorAll('.lang button').forEach(x=>x.classList.remove('active'));
-  if(btn) btn.classList.add('active');
-  document.getElementById('selectedLang').innerText="Selected: "+d.name;
-  document.getElementById('womenTitle').innerText=d.women;
-  document.getElementById('womenSub').innerText=d.womenSub;
-  document.getElementById('sosBtn').innerText=d.sos;
-  document.getElementById('sosNote').innerText=d.note;
-  document.getElementById('call112').innerText=d.call;
-  document.getElementById('policeBtn').innerText=d.police;
-  document.getElementById('bloodTitle').innerText=d.blood;
-}
-function doSOS(){alert(LANGS[cur].alert);}
-function findDonor(){let b=document.getElementById('blood').value;let c=document.getElementById('city').value;document.getElementById('result1').innerHTML="✅ "+b+" Blood ke 3 Donor "+c+" me mil gaye!";}
-function searchApp(){
-  let q=document.getElementById('searchInput').value.toLowerCase();
-  let box2=document.getElementById('searchResults');
-  if(q==""){box2.innerHTML="";return;}
-  let r="";
-  if(q.includes("amb")||q.includes("emergency")||q.includes("108")||q.includes("accident")||q.includes("heart")){
-    r+=`<div onclick="goToBlood()" class="result-box" style="background:#ffe6e6">🚑 <b>BOOK AMBULANCE NOW</b> - Click karo<br><small>Emergency - Heart Attack / Accident</small></div>`;
-  }
-  if(q.includes("blood")||q.includes("donor")||q.includes("donation")||q.includes("khoon")){
-    r+=`<div onclick="goToBlood()" class="result-box" style="background:#ffe6e6">🩸 <b>BLOOD DONATION</b> - Donor Dhoondo<br><small>O+, A+, B+, AB+ sab milega</small></div>`;
-  }
-  if(q.includes("women")||q.includes("girl")||q.includes("safety")||q.includes("sos")||q.includes("police")||q.includes("ladki")||q.includes("mahila")){
-    r+=`<div onclick="goToWomen()" class="result-box" style="background:#ffcccc">🚨 <b>WOMEN'S SAFETY - SOS</b> - Click karo<br><small>Police + Family ko location jayegi</small></div>`;
-  }
-  if(q.includes("doctor")||q.includes("hospital")){
-    r+=`<div class="result-box" style="background:#d5f5e3">🏥 <b>NEAREST HOSPITAL</b> - 1.5 KM - Hyderabad<br><small>Call 108 for Ambulance</small></div>`;
-  }
-  if(r==""){box2.innerHTML=`<p>❌ Kuch nahi mila. Try karo: <b>Ambulance, Blood, Women</b></p>`;}
-  else{box2.innerHTML=r;}
-}
-function goToBlood(){document.getElementById('bloodTitle').scrollIntoView({behavior:'smooth'});}
-function goToWomen(){document.getElementById('womenTitle').scrollIntoView({behavior:'smooth'});}
-</script>
-</body></html>
+// FULL TRANSLATION FOR ALL BUTTONS
+let T = {
+en:{topSub:"One App. Every Problem. Smarter Solutions.",searchTitle:"🔍 SEARCH KARO",searchSub:"What do you need? Type - Ambulance, Blood, Women",searchBtn:"🔍 SEARCH",langTitle:"🌍 Language - 24 Languages",langSub:"Choose Your Language",women:"🚨 WOMEN'S SAFETY - MOST IMPORTANT",womenSub:"If One Girl Is Safe, Whole Family Is Safe",sos:"🆘 SOS - HELP!",sosNote:"On tap, Location will go to Police + Family",call112:"📞 Call Police - 112",police:"📍 Nearest Police Station",fake:"📞 Fake Call - To Escape",blood:"🩸 Blood Donation & Ambulance",bloodSub:"Saving Life Is First!",bookAmb:"🚑 BOOK AMBULANCE NOW",call108:"📞 CALL 108",bloodNeed:"🩸 Need Blood?",findDonor:"🔍 FIND DONOR",becomeDonor:"❤️ I WANT TO BECOME DONOR",emTitle:"🚨 EMERGENCY - Heart Attack / Accident",emSub:"To Save Life, Take Action Immediately!",heartTitle:"❤️ Heart Attack Symptoms?",heartList:"✅ Severe Chest Pain<br>✅ Pain in Left Hand<br>✅ Difficulty in Breathing<br>✅ Sweating + Dizziness",cpr:"❤️ HOW TO DO CPR?",hosp:"🏥 NEAREST HOSPITAL",alert:"SOS ALERT! Location sent to Police + Family!"},
+hi:{topSub:"Ek App. Har Problem. Smart Solution.",searchTitle:"🔍 खोजें",searchSub:"क्या चाहिए? लिखो - एम्बुलेंस, खून, महिला",searchBtn:"🔍 खोजें",langTitle:"🌍 भाषा - 24 भाषाएँ",langSub:"अपनी भाषा चुनो",women:"🚨 महिला सुरक्षा - सबसे ज़रूरी",womenSub:"अगर एक लड़की सुरक्षित है, तो पूरा परिवार सुरक्षित है",sos:"🆘 SOS - मदद!",sosNote:"दबाते ही लोकेशन पुलिस + परिवार को जाएगी",call112:"📞 पुलिस को कॉल - 112",police:"📍 नज़दीकी पुलिस स्टेशन",fake:"📞 फेक कॉल - बचने के लिए",blood:"🩸 रक्तदान और एम्बुलेंस",bloodSub:"जान बचाना सबसे पहले!",bookAmb:"🚑 एम्बुलेंस अभी बुक करो",call108:"📞 108 पर कॉल करो",bloodNeed:"🩸 खून चाहिए?",findDonor:"🔍 डोनर ढूंढो",becomeDonor:"❤️ मैं डोनर बनना चाहता हूँ",emTitle:"🚨 इमरजेंसी - हार्ट अटैक / एक्सीडेंट",emSub:"जान बचानी है तो तुरंत एक्शन लो!",heartTitle:"❤️ हार्ट अटैक के लक्षण?",heartList:"✅ सीने में तेज़ दर्द<br>✅ बाएं हाथ में दर्द<br>✅ सांस लेने में तकलीफ़<br>✅ पसीना + चक्कर",cpr:"❤️ CPR कैसे करें?",hosp:"🏥 नज़दीकी अस्पताल",alert:"SOS अलर्ट! लोकेशन पुलिस + परिवार को भेज दी!"},
+te:{topSub:"ఒక యాప్. ప్రతి సమస్య. స్మార్ట్ పరిష్కారం.",searchTitle:"🔍 వెతకండి",searchSub:"ఏం కావాలి? రాయండి - అంబులెన్స్, రక్తం, మహిళలు",searchBtn:"🔍 వెతకండి",langTitle:"🌍 భాష - 24 భాషలు",langSub:"మీ భాషను ఎంచుకోండి",women:"🚨 మహిళా భద్రత - చాలా ముఖ్యం",womenSub:"ఒక అమ్మాయి సురక్షితంగా ఉంటే, కుటుంబం మొత్తం సురక్షితం",sos:"🆘 SOS - సహాయం!",sosNote:"నొక్కగానే లొకేషన్ పోలీస్ + కుటుంబానికి వెళ్తుంది",call112:"📞 పోలీస్ కి కాల్ - 112",police:"📍 దగ్గరి పోలీస్ స్టేషన్",fake:"📞 ఫేక్ కాల్ - తప్పించుకోవడానికి",blood:"🩸 రక్తదానం & అంబులెన్స్",bloodSub:"ప్రాణం కాపాడటం మొదట!",bookAmb:"🚑 అంబులెన్స్ ఇప్పుడే బుక్ చేయండి",call108:"📞 108 కి కాల్ చేయండి",bloodNeed:"🩸 రక్తం కావాలా?",findDonor:"🔍 డోనర్ వెతకండి",becomeDonor:"❤️ నేను డోనర్ అవ్వాలనుకుంటున్నాను",emTitle:"🚨 ఎమర్జెన్సీ - గుండెపోటు / ప్రమాదం",emSub:"ప్రాణం కాపాడాలంటే వెంటనే చర్య తీసుకోండి!",heartTitle:"❤️ గుండెపోటు లక్షణాలు?",heartList:"✅ ఛాతిలో తీవ్రమైన నొప్పి<br>✅ ఎడమ చేతిలో నొప్పి<br>✅ శ్వాస తీసుకోవడంలో ఇబ్బంది<br>✅ చెమట + తల తిరగడం",cpr:"❤️ CPR ఎలా చేయాలి?",hosp:"🏥 దగ్గరి ఆసుపత్రి",alert:"SOS అలర్ట్! లొకేషన్ పోలీస్ + కుటుంబానికి పంపబడింది!"},
+ta:{topSub:"ஒரு ஆப். ஒவ்வொரு பிரச்சனை. ஸ்மார்ட் தீர்வு.",searchTitle:"🔍 தேடுங்கள்",searchSub:"என்ன வேண்டும்? எழுதுங்கள் - ஆம்புலன்ஸ், இரத்தம், பெண்கள்",searchBtn:"🔍 தேடுங்கள்",langTitle:"🌍 மொழி - 24 மொழிகள்",langSub:"உங்கள் மொழியை தேர்வு செய்யுங்கள்",women:"🚨 பெண்கள் பாதுகாப்பு - மிக முக்கியம்",womenSub:"ஒரு பெண் பாதுகாப்பாக இருந்தால், குடும்பம் முழுவதும் பாதுகாப்பு",sos:"🆘 SOS - உதவி!",sosNote:"அழுத்தியதும் இடம் போலீஸ் + குடும்பத்திற்கு செல்லும்",call112:"📞 போலீஸ் அழைப்பு - 112",police:"📍 அருகிலுள்ள காவல் நிலையம்",fake:"📞 போலி அழைப்பு - தப்பிக்க",blood:"🩸 இரத்த தானம் & ஆம்புலன்ஸ்",bloodSub:"உயிர் காப்பாற்றுவதே முதல்!",bookAmb:"🚑 ஆம்புலன்ஸ் இப்போதே புக் செய்யுங்கள்",call108:"📞 108 க்கு அழைக்கவும்",bloodNeed:"🩸 இரத்தம் வேண்டுமா?",findDonor:"🔍 நன்கொடையாளரை தேடுங்கள்",becomeDonor:"❤️ நான் நன்கொடையாளர் ஆக விரும்புகிறேன்",emTitle:"🚨 அவசரம் - மாரடைப்பு / விபத்து",emSub:"உயிர் காப்பாற்ற உடனடியாக செயல்படுங்கள்!",heartTitle:"❤️ மாரடைப்பு அறிகுறிகள்?",heartList:"✅ மார்பில் கடுமையான வலி<br>✅ இடது கையில் வலி<br>✅ மூச்சு விடுவதில் சிரமம்<br>✅ வியர்வை + தலைசுற்றல்",cpr:"❤️ CPR எப்படி செய்வது?",hosp:"🏥 அருகிலுள்ள மருத்துவமனை",alert:"SOS எச்சரிக்கை! இடம் போலீஸ் + குடும்பத்திற்கு அனுப்பப்பட்டது!"},
+kn:{topSub:"ಒಂದು ಆಪ್. ಪ್ರತಿ ಸಮಸ್ಯೆ. ಸ್ಮಾರ್ಟ್ ಪರಿಹಾರ.",searchTitle:"🔍 ಹುಡುಕಿ",searchSub:"ಏನು ಬೇಕು? ಬರೆಯಿರಿ - ಆಂಬ್ಯುಲೆನ್ಸ್, ರಕ್ತ, ಮಹಿಳೆಯರು",searchBtn:"🔍 ಹುಡುಕಿ",langTitle:"🌍 ಭಾಷೆ - 24 ಭಾಷೆಗಳು",langSub:"ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆರಿಸಿ",women:"🚨 ಮಹಿಳಾ ಸುರಕ್ಷತೆ - ಅತ್ಯಂತ ಮುಖ್ಯ",womenSub:"ಒಬ್ಬ ಹುಡುಗಿ ಸುರಕ್ಷಿತವಾಗಿದ್ದರೆ, ಇಡೀ ಕುಟುಂಬ ಸುರಕ್ಷಿತ",sos:"🆘 SOS - ಸಹಾಯ!",sosNote:"ಒತ್ತಿದ ಕೂಡಲೇ ಸ್ಥಳ ಪೊಲೀಸ್ + ಕುಟುಂಬಕ್ಕೆ ಹೋಗುತ್ತದೆ",call112:"📞 ಪೊಲೀಸ್ ಕರೆ - 112",police:"📍 ಹತ್ತಿರದ ಪೊಲೀಸ್ ಠಾಣೆ",fake:"📞 ನಕಲಿ ಕರೆ - ತಪ್ಪಿಸಿಕೊಳ್ಳಲು",blood:"🩸 ರಕ್ತದಾನ & ಆಂಬ್ಯುಲೆನ್ಸ್",bloodSub:"ಜೀವ ಉಳಿಸುವುದು ಮೊದಲು!",bookAmb:"🚑 ಆಂಬ್ಯುಲೆನ್ಸ್ ಈಗಲೇ ಬುಕ್ ಮಾಡಿ",call108:"📞 108 ಗೆ ಕರೆ ಮಾಡಿ",bloodNeed:"🩸 ರಕ್ತ ಬೇಕೇ?",findDonor:"🔍 ದಾನಿಯನ್ನು ಹುಡುಕಿ",becomeDonor:"❤️ ನಾನು ದಾನಿಯಾಗಲು ಬಯಸುತ್ತೇನೆ",emTitle:"🚨 ತುರ್ತು - ಹೃದಯಾಘಾತ / ಅಪಘಾತ",emSub:"ಜೀವ ಉಳಿಸಲು ತಕ್ಷಣ ಕ್ರಮ ಕೈಗೊಳ್ಳಿ!",heartTitle:"❤️ ಹೃದಯಾಘಾತದ ಲಕ್ಷಣಗಳು?",heartList:"✅ ಎದೆಯಲ್ಲಿ ತೀವ್ರ ನೋವು<br>✅ ಎಡಗೈಯಲ್ಲಿ ನೋವು<br>✅ ಉಸಿರಾಟದಲ್ಲಿ ತೊಂದರೆ<br>✅ ಬೆವರು + ತಲೆತಿರುಗುವಿಕೆ",cpr:"❤️ CPR ಹೇಗೆ ಮಾಡುವುದು?",hosp:"🏥 ಹತ್ತಿರದ ಆಸ್ಪತ್ರೆ",alert:"SOS ಎಚ್ಚರಿಕೆ! ಸ್ಥಳ ಪೊಲೀಸ್ + ಕುಟುಂಬಕ್ಕೆ ಕಳುಹಿಸಲಾಗಿದೆ!"},
+mr:{topSub:"एक अॅप. प्रत्येक समस्या. स्मार्ट उपाय.",searchTitle:"🔍 शोधा",searchSub:"काय हवे? लिहा - रुग्णवाहिका, रक्त, महिला",searchBtn:"🔍 शोधा",langTitle:"🌍 भाषा - 24 भाषा",langSub:"तुमची भाषा निवडा",women:"🚨 महिला सुरक्षा - सर्वात महत्त्वाची",womenSub:"एक मुलगी सुरक्षित असेल तर संपूर्ण कुटुंब सुरक्षित",sos:"🆘 SOS - मदत!",sosNote:"दाबताच लोकेशन पोलीस + कुटुंबाकडे जाईल",call112:"📞 पोलिसांना कॉल - 112",police:"📍 जवळचे पोलीस स्टेशन",fake:"📞 फेक कॉल - वाचण्यासाठी",blood:"🩸 रक्तदान & रुग्णवाहिका",bloodSub:"जीव वाचवणे सर्वात आधी!",bookAmb:"🚑 रुग्णवाहिका आत्ताच बुक करा",call108:"📞 108 ला कॉल करा",bloodNeed:"🩸 रक्त हवे आहे?",findDonor:"🔍 डोनर शोधा",becomeDonor:"❤️ मला डोनर व्हायचे आहे",emTitle:"🚨 आणीबाणी - हृदयविकार / अपघात",emSub:"जीव वाचवायचा असेल तर ताबडतोब कृती करा!",heartTitle:"❤️ हृदयविकाराची लक्षणे?",heartList:"✅ छातीत तीव्र वेदना<br>✅ डाव्या हातात वेदना<br>✅ श्वास घेण्यास त्रास<br>✅ घाम + चक्कर",cpr:"❤️ CPR कसे करावे?",hosp:"🏥 जवळचे रुग्णालय",alert:"SOS अलर्ट! लोकेशन पोलीस + कुटुंबाला पाठवले!"},
+bn:{topSub:"একটি অ্যাপ। প্রতিটি সমস্যা। স্মার্ট সমাধান।",searchTitle:"🔍 খুঁজুন",searchSub:"কী চাই? লিখুন - অ্যাম্বুলেন্স, রক্ত, মহিলা",searchBtn:"🔍 খুঁজুন",langTitle:"🌍 ভাষা - 24 ভাষা",langSub:"আপনার ভাষা বেছে নিন",women:"🚨 নারী সুরক্ষা - সবচেয়ে গুরুত্বপূর্ণ",womenSub:"একটি মেয়ে নিরাপদ থাকলে, পুরো পরিবার নিরাপদ",sos:"🆘 SOS - সাহায্য!",sosNote:"চাপ দিলেই লোকেশন পুলিশ + পরিবারের কাছে যাবে",call112:"📞 পুলিশকে কল - 112",police:"📍 নিকটতম থানা",fake:"📞 ভুয়া কল - বাঁচতে",blood:"🩸 রক্তদান & অ্যাম্বুলেন্স",bloodSub:"জীবন বাঁচানোই প্রথম!",bookAmb:"🚑 এখনই অ্যাম্বুলেন্স বুক করুন",call108:"📞 108 এ কল করুন",bloodNeed:"🩸 রক্ত দরকার?",findDonor:"🔍 ডোনার খুঁজুন",becomeDonor:"❤️ আমি ডোনার হতে চাই",emTitle:"🚨 জরুরি - হার্ট অ্যাটাক / দুর্ঘটনা",emSub:"জীবন বাঁচাতে तुरন্ত কাজ করুন!",heartTitle:"❤️ হার্ট অ্যাটাকের লক্ষণ?",heartList:"✅ বুকে তীব্র ব্যথা<br>✅ বাম হাতে ব্যথা<br>✅ শ্বাস নিতে কষ্ট<br>✅ ঘাম
